@@ -154,11 +154,7 @@ void Display::initDma()
     // Configure a DMA timer that will pace the transfer so that the time to display a frame 
     // corresponds to the frame rate.
     dma_timer_claim(0);
-    uint32_t divider = clock_get_hz(clk_sys) / FRAME_RATE / HEIGHT;
-    if (divider > 65535) {
-        divider = 65535;
-    }
-    dma_timer_set_fraction(0, 1, divider);
+    dma_timer_set_fraction(0, 1, clock_get_hz(clk_sys) / FRAME_RATE / HEIGHT);
     channel_config_set_dreq(&cfg, dma_get_timer_dreq(0));
     
     // Chain the data channel to the control channel, which will continuously restart the data channel.

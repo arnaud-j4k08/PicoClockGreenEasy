@@ -19,7 +19,12 @@ public:
 
     // Frame rate is quite high, so that the denominator passed to
     // dma_timer_set_fraction can fit into a uint16_t
+    // Frame rate is 2x the system clock
+#if PICO_RP2350
+    static const int FRAME_RATE = 300;
+#else
     static const int FRAME_RATE = 250;
+#endif
 
     // The given frameCallback function is called between frame scans to minimize glitches caused
     // by incompletely rendered frame.
