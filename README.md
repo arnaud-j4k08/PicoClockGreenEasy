@@ -43,7 +43,7 @@ This project is an easy-to-use firmware for the Waveshare Pico-Clock-Green writt
 
 
 ## Technical features
-- support for Pico and Pico W
+- support for Pico, Pico2, Pico W and Pico2 W
 - written in C++ from scratch (not based on Waveshare's demo code)
 - intuitive display frame buffer structure, with one bit per pixel in displaying order
 - 3 fonts (4x5 pixels monospaced, 4x7 pixels monospaced and 3x7 pixels proportional), directly modifiable in the source code
@@ -56,7 +56,7 @@ This project is an easy-to-use firmware for the Waveshare Pico-Clock-Green writt
 # Installation
 ## From binaries
 
-The repository contains the precompiled PicoClockGreenEasy.uf2 file that can be used to easily install the firmware on your Pico-Clock-Green device.
+The repository contains the precompiled PicoClockGreenEasy.uf2 file for a Pico board that can be used to easily install the firmware on your Pico-Clock-Green device.
 
 ### Using the BOOTSEL button
 - Hold the BOOTSEL button of the Pico, connect the USB interface of the Pico to your computer, then release the button.
@@ -78,7 +78,7 @@ picotool load -x ./PicoClockGreenEasy.uf2
 
 - Install the Pico development environment, e.g. by following https://datasheets.raspberrypi.com/pico/getting-started-with-pico.pdf
 - clone this repository locally
-- configure the firmware by modifying the UserConfig.cmake file, especially if you want to use NTP synchronization over Wi-Fi
+- configure the firmware by modifying the UserConfig.cmake file, especially if you want to use NTP synchronization over Wi-Fi or target Pico2 boards
 - enter the corresponding directory and configure the project
 ```
 cmake . -Bbuild
