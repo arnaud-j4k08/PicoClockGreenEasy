@@ -1,5 +1,5 @@
 # Use pico, pico2, pico_2 or pico2_w
-set(PICO_BOARD pico2_w)
+set(PICO_BOARD pico_w)
 
 # Enable/disable debug traces to stdio. Traces can be filtered by file in the 
 # isEnabledForFile method of src/Utils/Trace.cpp
