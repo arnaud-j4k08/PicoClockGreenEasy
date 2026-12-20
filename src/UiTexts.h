@@ -36,6 +36,7 @@ enum class TextId
     Format12h,
     DateFormatColon,
     HourlyChimeColon,
+    SecondBlinkColon,
     AutoScrollColon,
     DigitAnimation,
     BrightnessColon,

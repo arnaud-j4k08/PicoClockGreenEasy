@@ -19,6 +19,7 @@ private:
         EditingTimeFormat,
         EditingDateFormat,
         EditingHourlyChimeMode,
+        EditingSecondBlink,
         EditingChimeVolume, // Only if hourly chime mode is set to "Sound" or "SoundOnDayLight"
         EditingAutoLight,
 
