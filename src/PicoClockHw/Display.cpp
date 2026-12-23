@@ -154,7 +154,7 @@ void Display::initDma()
     // Configure a DMA timer that will pace the transfer so that the time to display a frame 
     // corresponds to the frame rate.
     dma_timer_claim(0);
-    dma_timer_set_fraction(0, 1, clock_get_hz(clk_sys) / FRAME_RATE / HEIGHT); 
+    dma_timer_set_fraction(0, 1, clock_get_hz(clk_sys) / FRAME_RATE / HEIGHT);
     channel_config_set_dreq(&cfg, dma_get_timer_dreq(0));
     
     // Chain the data channel to the control channel, which will continuously restart the data channel.
@@ -163,7 +163,7 @@ void Display::initDma()
     dma_channel_configure(
         m_dataChannel, 
         &cfg, 
-        &pio0_hw->txf[0],   // Write to the TX FIFO of the "send pixels" SM
+        &g_pio->txf[m_sendPixelsSm],   // Write to the TX FIFO of the "send pixels" SM
         m_frameBuffer, 
         HEIGHT, 
         false               // do no start immediately

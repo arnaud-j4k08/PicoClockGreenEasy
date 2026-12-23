@@ -1,4 +1,4 @@
-# Used pico board, pico or pico_w
+# Use pico, pico2, pico_2 or pico2_w
 set(PICO_BOARD pico_w)
 
 # Enable/disable debug traces to stdio. Traces can be filtered by file in the 

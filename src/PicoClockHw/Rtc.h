@@ -2,6 +2,7 @@
 
 #include "Utils/MovingAverage.h"
 
+#include <cstdint>
 #include <memory>
 
 class Rtc
