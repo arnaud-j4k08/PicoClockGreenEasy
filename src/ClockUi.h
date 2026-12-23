@@ -46,6 +46,7 @@ private:
     Player m_player;
     int m_secondsWithoutUserInput = 0;
     bool m_dayLight = false;
+    float m_brightnessBoostPercent = 0;
     Settings::AlarmMode m_alarmRinging = Settings::AlarmMode::Off;
     int m_ringingForSecs = 0;
 
