@@ -62,6 +62,13 @@ void Options::renderFrame(Bitmap &frame, int editedValueIndex, int blinkingCount
                 uiText(TextId::ChimeVolumeColon), 
                 std::to_string(settings().chimeSoundVolume));
             break;
+        case EditingSecondBlink:
+            renderScrollingText(
+                frame, 
+                fullRefresh, 
+                uiText(TextId::SecondBlinkColon), 
+                settings().secondBlink ? uiText(TextId::On) : uiText(TextId::Off));
+            break; 
         case EditingAutoLight:
             renderScrollingText(
                 frame, 
@@ -166,6 +173,10 @@ void Options::modifyValue(int valueIndex, Direction direction)
 
             break;
 
+        case EditingSecondBlink:
+            toggleBool(modifySettings().secondBlink);
+            break;
+            
         case EditingAutoLight:
             toggleBool(modifySettings().autoLight);
             considerManualBrightness();
