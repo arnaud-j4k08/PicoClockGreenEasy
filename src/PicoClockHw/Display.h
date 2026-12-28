@@ -17,9 +17,9 @@ public:
     static const int MATRIX_WIDTH = 22;
     static const int MATRIX_HEIGHT = 7;
 
-    // Frame rate is quite high, so that the denominator passed to
-    // dma_timer_set_fraction can fit into a uint16_t
-    // Frame rate is 2x the system clock
+    // Frame rate is quite high, so that the denominator passed to dma_timer_set_fraction can fit into a uint16_t.
+    // As the Pico2 (RP2350) has a higher clock frequency, the frame rate also has to be higher, so that the denominator
+    // can still fit.
 #if PICO_RP2350
     static const int FRAME_RATE = 300;
 #else
