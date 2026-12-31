@@ -82,7 +82,7 @@ public:
         // this requires a call to considerManualBrightness() in case the display brightness needs
         // to be updated.
         bool autoLight = true; 
-        
+
         Alarm alarm1;
         Alarm alarm2;
         bool skipNextAlarm = false;
@@ -102,6 +102,13 @@ public:
         int chimeSoundVolume = 30;
         AlarmMusic alarmMusic[2];
         bool digitAnimation = true;
+
+        // Insert unused bytes to ensure that the secondBlink member that was added later is 
+        // located after the data saved by older versions.
+        uint8_t reserved[3] = {};
+        
+        // Determines if seconds should be static/hidden.
+        bool secondBlink = true;
     };
 
     Settings();

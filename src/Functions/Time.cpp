@@ -80,9 +80,10 @@ void Time::renderHourMinSec(
 
     // Blinking of double dots. Also redraw at the beginning of blinking cycle, as the full buffer was 
     // cleared above.
-    if (clock().tickCount() == Display::FRAME_RATE / 2 || 
-        (editedValueIndex != NoEditing && blinkingCounter == 0 && clock().tickCount() >= Display::FRAME_RATE / 2) || 
-        fullRefresh)
+    if (settings().secondBlink &&
+        (clock().tickCount() == Display::FRAME_RATE / 2 ||
+         (editedValueIndex != NoEditing && blinkingCounter == 0 && clock().tickCount() >= Display::FRAME_RATE / 2) ||
+         fullRefresh))
     {
         frame.putPixel(6, 2, true);
         frame.putPixel(6, 4, true);
@@ -203,7 +204,7 @@ void Time::renderHourMin(
 
     if (fullRefresh || clock().tickCount() == 0)
     {
-        bool dotVisible = clock().get().tm_sec % 2 != 0;
+        bool dotVisible = !settings().secondBlink || clock().get().tm_sec % 2 != 0;
         frame.drawRectangle(10, 1, 11, 2, dotVisible);
         frame.drawRectangle(10, 4, 11, 5, dotVisible);
     }
