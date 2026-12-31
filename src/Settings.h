@@ -103,6 +103,10 @@ public:
         AlarmMusic alarmMusic[2];
         bool digitAnimation = true;
 
+        // Insert unused bytes to ensure that the secondBlink member that was added later is 
+        // located after the data saved by older versions.
+        uint8_t reserved[3] = {};
+        
         // Determines if seconds should be static/hidden.
         bool secondBlink = true;
     };

@@ -30,7 +30,7 @@ const char *g_textTable<TextId>[][LanguageCount] =
     {"12h", "12h"},
     {"Date format: ", "Date: Format: "},
     {"Hourly chime: ", "Carillon horaire: "},
-    {"Second blink: ", "Second clignement: "},
+    {"Second blink: ", "Clignotement des secondes: "},
     {"Auto scroll: ", "Defilement auto: "},
     {"Digit animation: ", "Animation des chiffres: "},
     {"Brightness: ", "Reglage Luminosite: "},
