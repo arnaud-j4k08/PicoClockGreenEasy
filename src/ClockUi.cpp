@@ -30,7 +30,7 @@ namespace
     const int BUTTON_REPEAT_DELAY = 500;
     const int DIM_AMBIENT_LIGHT = 10; // As percentage
     const int BRIGHTNESS_BOOST_AFTER_USER_INPUT_FOR_SEC = 5;
-    const float BRIGHTNESS_BOOST_PERCENT = 20;
+    const float BRIGHTNESS_BOOST_MAX = 20; // As percentage
     const int STOP_ALARM_AFTER_SEC = 60 * 5; // Stop ringing after 5 minutes
     const int MUSIC_ALARM_BEEPS_AFTER_SEC = 60 * 4; // Also beep after 4 minutes of music alarm
     const int AUTO_SCROLL_DELAY_SEC = 20;
@@ -456,6 +456,9 @@ void ClockUi::considerAmbientLight()
             // Interpolate between "brightness dim" and "brightness bright"
             brightness =
                 m_settings.get().brightnessDim + (ambientLight - DIM_AMBIENT_LIGHT) * (m_settings.get().brightnessBright - m_settings.get().brightnessDim) / (100 - DIM_AMBIENT_LIGHT);
+
+            // Reset the brightness boost to prepare the next gradual incread/decrease.
+            m_brightnessBoostPercent = 0;
         } else
         {
             // Interpolate between "brightness dark" and "brightness dim"
@@ -466,10 +469,18 @@ void ClockUi::considerAmbientLight()
                 m_secondsWithoutUserInput < BRIGHTNESS_BOOST_AFTER_USER_INPUT_FOR_SEC &&
                 m_currentMenu->at(m_curFuncIdx)->brightnessHandling(m_editedValueIndex) == AbstractFunction::WithBoost)
             {
-                // Temporarily increase brightness after user input
-                brightness = 
-                    std::min(brightness + BRIGHTNESS_BOOST_PERCENT, static_cast<float>(m_settings.get().brightnessDim));
+                // Temporarily (and gradually) increase brightness after user input
+                m_brightnessBoostPercent = std::min(m_brightnessBoostPercent + 0.5f, BRIGHTNESS_BOOST_MAX);
+            } else
+            {
+                // Gradually decrease the brightness boost after some time without user input
+                m_brightnessBoostPercent = std::max(m_brightnessBoostPercent - 0.1f, 0.0f);
+
             }
+
+            // Apply the brightness boost, but never exceed the "brightness dim" value.
+            brightness 
+                = std::min(brightness + m_brightnessBoostPercent, static_cast<float>(m_settings.get().brightnessDim));
         }
             
         m_display.setBrightness(brightness);
